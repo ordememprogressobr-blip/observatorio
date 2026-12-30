@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Observatório CRE</title>
+<meta name="theme-color" content="#09070b">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<meta name="claude:search" content="Observatório CRE é um aplicativo escuro, em vidro líquido vinho e dourado, para acompanhar a pontuação de um Capítulo no Certificado de Referência Estadual. Permite lançar atividades por gestão e situação, filtrar, ver pendências e vagas restantes.">
+</head>
+<body>
+<main>
+<header class="marca vidro"><img src="img/cre.png" alt="Selo do Certificado de Referência Estadual, CRE" width="360" height="360"><div><h1>Observatório <b>CRE</b></h1><p>Caetiteense nº 559 · 2026/2027</p></div></header>
+<p id="aviso" role="status" class="al"></p>
+
+<div data-tela="painel">
+<div class="hero vidro">
+<img src="img/emblema.png" alt="Emblema do Capítulo Caetiteense da Ordem DeMolay nº 559" width="640" height="491">
+<div class="mu">Pontuação do Capítulo</div>
+<div id="total">–</div>
+<div class="mu" id="sub">carregando…</div>
+</div>
+<div class="seg vidro" data-gestoes role="group" aria-label="Gestão"></div>
+<div class="stats toque">
+<button type="button" class="vidro" data-caixa="2026.2" aria-expanded="false"><b id="s1">–</b><span class="mu">2026.2 ›</span></button>
+<button type="button" class="vidro" data-caixa="2027.1" aria-expanded="false"><b id="s2">–</b><span class="mu">2027.1 ›</span></button>
+<button type="button" class="vidro" data-caixa="analise" aria-expanded="false"><b id="s3">–</b><span class="mu">em análise ›</span></button></div>
+<div id="boxanalise" hidden><h2 id="caixatit"></h2><div class="lista vidro" id="emanalise"></div></div>
+<h2>Onde pontuamos</h2>
+<div class="chips" id="cats"></div>
+<div class="lista vidro" id="resumo"></div>
+</div>
+
+<div data-tela="farol" hidden>
+<h2>Farol de resultados</h2>
+<div class="placar vidro"><img src="img/emblema.png" alt="Emblema do Capítulo Caetiteense da Ordem DeMolay nº 559" width="640" height="491"><div><span class="mu">Posição no farol oficial</span><b id="fpos">–</b></div><div><span class="mu">Pontos no oficial</span><b id="fpts">–</b></div><p id="fdif" class="mu"></p></div>
+<div class="seg vidro" id="subfarol" role="group" aria-label="Visão do farol"></div>
+
+<div data-sub="ranking">
+<div class="podio" id="podio"></div>
+<h2>Pontuação por atividade</h2>
+<div class="farol vidro" id="matriz" tabindex="0" aria-label="Pontuação dos 10 melhores por atividade, role para o lado"></div>
+<div class="legenda mu"><span><i class="quad med1"></i>Melhor pontuação da atividade</span></div>
+<p class="mu">Deslize para o lado. Em caso de empate, todos os primeiros são pintados.</p>
+<h2>Forças e fraquezas de cada um</h2>
+<div class="lista vidro" id="oficial"></div>
+<h2>Panorama dos 10</h2>
+<div class="lista vidro" id="panorama"></div>
+<p class="mu" id="oflido">Carregando…</p>
+<p class="mu">Cópia do farol, não atualiza sozinha. <a style="color:var(--ouro)" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTNyXqxE3rcvkhdLfATCezdW4XAfS70mdz64BJ15Y73Ejd8rOWoFdUDOQckTLKBoPcQxscuhO6dxB-x/pubhtml" target="_blank" rel="noopener">Abrir o farol oficial</a></p>
+</div>
+
+<div data-sub="nosso" hidden>
+<div class="seg vidro" data-gestoes role="group" aria-label="Gestão"></div>
+<div class="farol vidro" id="farol" tabindex="0" aria-label="Ranking por atividade, role para o lado"></div>
+<div class="legenda mu"><span><i class="luz" style="--c:var(--ok)"></i>Pontuou</span><span><i class="luz" style="--c:var(--al)"></i>Em análise</span><span><i class="luz" style="--c:var(--er)"></i>Sem pontos</span></div>
+<p class="mu">Segundo os nossos lançamentos, da maior para a menor pontuação.</p>
+<h2>Pontos fortes</h2><div class="lista vidro" id="fortes"></div>
+</div>
+
+<div data-sub="melhorias" hidden>
+<p class="mu" id="potencial"></p>
+<div id="fracos"></div>
+<p class="mu">Estimativas pelo máximo do edital por envio. Projetos e CNIE dependem de inscrição e conclusão.</p>
+</div>
+</div>
+
+<div data-tela="plano" hidden>
+<h2>Planejamento do mês</h2>
+<div class="mes vidro"><button type="button" id="mesant" aria-label="Mês anterior">‹</button><strong id="mesnome"></strong><button type="button" id="mesprox" aria-label="Próximo mês">›</button></div>
+<div class="stats quatro"><div class="vidro"><b id="plq">–</b><span class="mu">planejadas</span></div><div class="vidro"><b id="ple">–</b><span class="mu">já enviadas</span></div><div class="vidro"><b id="plp">–</b><span class="mu">pontos possíveis</span></div><div class="vidro"><b id="plc" class="ok">–</b><span class="mu">pontos conquistados</span></div></div>
+<form id="fp" novalidate>
+<h2 id="ptitulo">Planejar atividade</h2>
+<div class="grupo"><label>Atividade<select id="pativ"></select></label>
+<label>Data prevista<input id="pdata" type="date"></label>
+<label>Responsável<input id="presp" type="text" maxlength="60" placeholder="Nome"></label></div>
+<div class="grupo"><textarea id="pnota" rows="2" maxlength="300" placeholder="Descrição (uma por linha), ex.: Doação na creche" aria-label="Anotações"></textarea></div>
+<p class="mu" id="pdica"></p><p class="al" id="perro" role="alert"></p>
+<button class="grande" id="psalvar" disabled>Adicionar ao plano</button>
+<button type="button" id="pcancelar" style="width:100%;padding:12px;color:var(--ouro)" hidden>Cancelar edição</button>
+</form>
+<div class="agcab"><h2>Agenda</h2><button type="button" id="pcopiar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9zM5 15H4V3h11v2"/></svg><span id="pcopiart">Copiar</span></button></div>
+<textarea id="ptexto" class="campo" rows="10" readonly hidden aria-label="Texto do planejamento"></textarea>
+<div class="lista vidro" id="planos"></div>
+<h2>Ainda cabem neste mês</h2>
+<div class="lista vidro" id="sugestoes"></div>
+</div>
+
+<div data-tela="hist" hidden>
+<h2>Histórico</h2>
+<details class="escolha"><summary class="campo" id="resativ">Todas as atividades</summary>
+<div class="opcoes" id="opcoes"></div><button type="button" id="limparativ">Desmarcar todas</button></details>
+<div class="seg vidro" data-gestoes role="group" aria-label="Gestão"></div>
+<div class="dois"><select id="fstatus" class="campo" aria-label="Situação"><option value="">Situação</option><option>Aprovada</option><option>Enviada</option><option>Devolvida</option><option>Recusada</option></select>
+<select id="ordem" class="campo" aria-label="Ordem"><option value="novo">Mais recentes</option><option value="pontos">Maior nota</option><option value="nome">De A a Z</option></select></div>
+<div class="lista vidro periodo" style="margin-bottom:8px">
+<label>Período por<select id="tipo"><option value="ambos">Envio ou aprovação</option><option value="envio">Envio</option><option value="aprovacao">Aprovação</option></select></label>
+<label>De<input id="de" type="date"></label>
+<label>Até<input id="ate" type="date"></label>
+</div>
+<div class="stats" style="margin:0 0 6px"><div class="vidro"><b id="penv">–</b><span class="mu">envios</span></div><div class="vidro"><b id="papr">–</b><span class="mu">aprovações</span></div><div class="vidro"><b id="ppts">–</b><span class="mu">pontos aprovados</span></div></div>
+<p class="mu" id="semdata"></p>
+<h2>Pontos conquistados por mês</h2>
+<div class="seg vidro" id="base" role="group" aria-label="Contar o mês pela data de"></div>
+<div class="grafico vidro"><div class="leitura" id="l1"></div><div id="g1"></div></div>
+<p class="mu" id="gsem"></p>
+<h2>Evolução acumulada</h2>
+<div class="grafico vidro"><div class="leitura" id="l2"></div><div id="g2"></div></div>
+<details class="tabela"><summary class="mu">Ver os números em tabela</summary><div class="farol vidro" id="gtab"></div></details>
+<button id="limparp" style="color:var(--ouro)">Limpar filtros</button>
+<div class="topo" style="margin:14px 4px 8px;letter-spacing:0;text-transform:none"><span class="mu" id="conta"></span><button id="copiar">Copiar planilha</button></div>
+<div class="lista vidro" id="lista"></div>
+</div>
+
+<div data-tela="guia" hidden>
+<h2>Guia do edital</h2>
+<div class="agora vidro"><span class="mu">Mês atual</span><strong id="guiames"></strong><span class="gest" id="guiagest"></span></div>
+<p class="mu" id="guiainfo"></p>
+<div class="chips" id="cats2"></div>
+<div class="lista vidro" id="guia"></div>
+<h2>Antes de enviar</h2>
+<div class="lista vidro">
+<div class="row">PDF, em “Campanhas Estaduais” no SISDM</div>
+<div class="row">Mínimo de 3 DeMolays ativos, com fotos ou prints</div>
+<div class="row">Um evento vale para uma única atividade</div>
+<div class="row">Assinaturas do MC Regional e do Oficial Executivo; secretaria, tesouraria e hospitalaria levam também MC, oficial da área e Presidente do Conselho ou Consultor</div>
+<div class="row">Ritualística e Hi Dad online são recusadas</div>
+<div class="row">Arrecadação abaixo de R$ 100 é recusada</div>
+<div class="row">Recurso em até 5 dias; inscrição até 28/02/2027</div>
+</div>
+</div>
+<h2>Cópia de segurança</h2>
+<p class="mu">Os dados ficam no Supabase. Importar acrescenta os registros do arquivo e atualiza os repetidos.</p>
+<div class="botoes"><button type="button" id="exportar">Baixar cópia</button><button type="button" id="importar">Importar cópia</button><button type="button" id="sair">Sair da conta</button></div>
+<input type="file" id="arquivo" accept=".json,application/json" hidden>
+<p class="mu" id="backupmsg" role="status"></p>
+</div>
+</main>
+
+<div class="barra">
+<nav class="vidro">
+<button data-v="painel" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>Início</button>
+<button data-v="farol"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="20" rx="4"/><path d="M12 7h.01M12 12h.01M12 17h.01"/></svg>Farol</button>
+<button data-v="plano"><svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4"/></svg>Plano</button>
+<button data-v="hist"><svg viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4 7h.01M4 12h.01M4 17h.01"/></svg>Histórico</button>
+<button data-v="guia"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1v13c3-1 6-.5 8 1 2-1.500 5-2 8-1V5c-3-1-6-.5-8 1zm0 0v13"/></svg>Guia</button>
+</nav>
+<button id="novo" aria-label="Novo lançamento"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+
+<dialog id="folha" aria-labelledby="titulo">
+<form id="f" novalidate>
+<div class="alca"></div>
+<div class="cab"><strong id="titulo">Novo lançamento</strong><button type="button" id="fechar">Fechar</button></div>
+<div class="grupo"><label>Atividade<select id="atividade"></select></label></div>
+<p class="mu" id="dica"></p>
+<div class="grupo">
+<label>Gestão<select id="gestao"><option>2026.2</option><option>2027.1</option></select></label>
+<label>Situação<select id="status"><option>Aprovada</option><option>Enviada</option><option>Devolvida</option><option>Recusada</option></select></label>
+<label>Pontuação<input id="pontos" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+<label>Enviada em<input id="envio" type="date"></label>
+<label>Aprovada em<input id="aprov" type="date"></label>
+<label id="ldevol">Devolvida em<input id="devol" type="date"></label>
+</div>
+<div class="grupo"><textarea id="obs" rows="2" maxlength="300" placeholder="Observação (opcional)" aria-label="Observação"></textarea></div>
+<p class="al" id="erro" role="alert"></p>
+<button class="grande" id="salvar" disabled>Salvar</button>
+<button type="button" id="excluir" hidden>Excluir lançamento</button>
+</form>
+</dialog>
+
+<dialog id="entrar" aria-label="Entrar">
+<form id="fentrar">
+<div class="cab"><strong>Observatório CRE</strong></div>
+<div class="grupo"><label>E-mail<input id="email" type="email" autocomplete="username" required></label>
+<label>Senha<input id="senha" type="password" autocomplete="current-password" required></label></div>
+<p class="al" id="eerro" role="alert"></p>
+<button class="grande" id="ebotao">Entrar</button>
+</form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
