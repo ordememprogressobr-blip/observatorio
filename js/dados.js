@@ -1,4 +1,4 @@
-// Banco no Supabase, com login por e-mail e senha
+// Banco no Supabase, sem login
 const BANCO=(()=>{
 const pronto=!SUPABASE_URL.startsWith("COLE")&&!!window.supabase;
 const sb=pronto?window.supabase.createClient(SUPABASE_URL,SUPABASE_CHAVE):null;
@@ -26,23 +26,13 @@ async importar(d){const l=[];for(const c of["lancamentos","planos"])for(const[id
 })();
 
 document.addEventListener("DOMContentLoaded",async()=>{
-const $=i=>document.getElementById(i),msg=t=>$("backupmsg").textContent=t,erro=t=>$("eerro").textContent=t,tela=$("entrar");
+const $=i=>document.getElementById(i),msg=t=>$("backupmsg").textContent=t;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-tela.addEventListener("cancel",e=>e.preventDefault());
-const sb=BANCO.sb;
-if(!sb){tela.showModal();$("ebotao").disabled=true;return erro(window.supabase?"Falta configurar o arquivo js/config.js.":"Sem conexão. Recarregue quando tiver internet.")}
-async function abrir(usuario){const{data,error}=await sb.from("membros").select("email");
- if(error||!data.length){await sb.auth.signOut();tela.open||tela.showModal();return erro(error?"Não foi possível conferir o acesso.":usuario.email+" não está liberado.")}
- tela.close();BANCO.ligar()}
-$("fentrar").onsubmit=async e=>{e.preventDefault();erro("");$("ebotao").disabled=true;
- const{data,error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("senha").value});
- if(error)erro("Não foi possível entrar. Confira e-mail e senha.");else await abrir(data.user);$("ebotao").disabled=false};
-$("sair").onclick=async()=>{await sb.auth.signOut();location.reload()};
+if(!BANCO.sb){$("aviso").textContent=window.supabase?"Falta configurar o arquivo js/config.js.":"Sem conexão. Recarregue quando tiver internet.";return}
+BANCO.ligar();
 $("exportar").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(BANCO.tudo(),null,1)],{type:"application/json"}));a.download="observatorio-cre-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(x){msg("Os dados ainda não carregaram.")}};
 $("importar").onclick=()=>$("arquivo").click();
 $("arquivo").onchange=async e=>{const f=e.target.files[0];if(!f)return;msg("Importando…");
  try{await BANCO.importar(JSON.parse(await f.text()));msg("Cópia importada.")}catch(x){msg("Não foi possível importar.")}e.target.value=""};
-window.addEventListener("online",()=>tela.open||BANCO.carregar());
-const{data}=await sb.auth.getSession();
-if(data.session)await abrir(data.session.user);else tela.showModal();
+window.addEventListener("online",()=>BANCO.carregar());
 });

@@ -1,15 +1,10 @@
 OBSERVATÓRIO CRE
 
 1. Crie um projeto em https://supabase.com
-2. SQL Editor: abra supabase.sql, troque o e-mail de exemplo pelos e-mails liberados e rode.
-3. Authentication > Users > Add user: crie cada pessoa com o mesmo e-mail e uma senha
-   (marque a confirmação automática do e-mail).
-4. Authentication > desative novos cadastros ("Allow new users to sign up").
-5. Project Settings > API: copie a URL e a chave anon/publishable para js/config.js.
-6. Publique: arraste a pasta "site" para https://app.netlify.com/drop
+2. SQL Editor: rode o conteúdo de supabase.sql.
+3. Project Settings > API: copie a URL e a chave anon/publishable para js/config.js.
+   Nunca use a chave service_role/secret.
+4. Publique: arraste a pasta "site" para https://app.netlify.com/drop
 
-Liberar mais gente depois (SQL Editor):
-insert into public.membros (email) values ('pessoa@exemplo.com');
-Depois crie o usuário (passo 3).
-
-Para salvar e carregar dados é preciso internet.
+O site não tem login: quem tiver o link pode ver, alterar e apagar.
+Baixe uma cópia de segurança com frequência (aba Guia).
