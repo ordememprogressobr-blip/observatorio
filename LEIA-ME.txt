@@ -1,10 +1,16 @@
-OBSERVATÓRIO CRE
+OBSERVATÓRIO CRE (Vercel + Neon)
 
-1. Crie um projeto em https://supabase.com
-2. SQL Editor: rode o conteúdo de supabase.sql.
-3. Project Settings > API: copie a URL e a chave anon/publishable para js/config.js.
-   Nunca use a chave service_role/secret.
-4. Publique: arraste a pasta "site" para https://app.netlify.com/drop
+1. Publique esta pasta na Vercel: suba para um repositório no GitHub e importe
+   em vercel.com/new, ou rode "npx vercel" dentro da pasta. Framework: "Other".
+2. No projeto da Vercel: aba Storage > crie/conecte um banco Neon.
+   Confira se a variável DATABASE_URL apareceu em Settings > Environment Variables.
+3. Abra o Neon (Open in Neon) > SQL Editor > cole todo o banco.sql e rode.
+4. Faça um novo deploy (Deployments > Redeploy, ou "npx vercel --prod").
+
+Testar no computador:
+  npm install
+  npx vercel link
+  vercel env pull .env.development.local   (use "npx vercel ..." se preferir)
+  npx vercel dev
 
 O site não tem login: quem tiver o link pode ver, alterar e apagar.
-Baixe uma cópia de segurança com frequência (aba Guia).

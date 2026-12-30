@@ -18,6 +18,7 @@
 <p id="aviso" role="status" class="al"></p>
 
 <div data-tela="painel">
+<div class="col">
 <div class="hero vidro">
 <img src="img/emblema.png" alt="Emblema do Capítulo Caetiteense da Ordem DeMolay nº 559" width="640" height="491">
 <div class="mu">Pontuação do Capítulo</div>
@@ -30,9 +31,12 @@
 <button type="button" class="vidro" data-caixa="2027.1" aria-expanded="false"><b id="s2">–</b><span class="mu">2027.1 ›</span></button>
 <button type="button" class="vidro" data-caixa="analise" aria-expanded="false"><b id="s3">–</b><span class="mu">em análise ›</span></button></div>
 <div id="boxanalise" hidden><h2 id="caixatit"></h2><div class="lista vidro" id="emanalise"></div></div>
+</div>
+<div class="col">
 <h2>Onde pontuamos</h2>
 <div class="chips" id="cats"></div>
 <div class="lista vidro" id="resumo"></div>
+</div>
 </div>
 
 <div data-tela="farol" hidden>
@@ -70,6 +74,7 @@
 </div>
 
 <div data-tela="plano" hidden>
+<div class="col">
 <h2>Planejamento do mês</h2>
 <div class="mes vidro"><button type="button" id="mesant" aria-label="Mês anterior">‹</button><strong id="mesnome"></strong><button type="button" id="mesprox" aria-label="Próximo mês">›</button></div>
 <div class="stats quatro"><div class="vidro"><b id="plq">–</b><span class="mu">planejadas</span></div><div class="vidro"><b id="ple">–</b><span class="mu">já enviadas</span></div><div class="vidro"><b id="plp">–</b><span class="mu">pontos possíveis</span></div><div class="vidro"><b id="plc" class="ok">–</b><span class="mu">pontos conquistados</span></div></div>
@@ -83,14 +88,18 @@
 <button class="grande" id="psalvar" disabled>Adicionar ao plano</button>
 <button type="button" id="pcancelar" style="width:100%;padding:12px;color:var(--ouro)" hidden>Cancelar edição</button>
 </form>
+</div>
+<div class="col">
 <div class="agcab"><h2>Agenda</h2><button type="button" id="pcopiar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9zM5 15H4V3h11v2"/></svg><span id="pcopiart">Copiar</span></button></div>
 <textarea id="ptexto" class="campo" rows="10" readonly hidden aria-label="Texto do planejamento"></textarea>
 <div class="lista vidro" id="planos"></div>
 <h2>Ainda cabem neste mês</h2>
 <div class="lista vidro" id="sugestoes"></div>
 </div>
+</div>
 
 <div data-tela="hist" hidden>
+<div class="col">
 <h2>Histórico</h2>
 <details class="escolha"><summary class="campo" id="resativ">Todas as atividades</summary>
 <div class="opcoes" id="opcoes"></div><button type="button" id="limparativ">Desmarcar todas</button></details>
@@ -104,6 +113,8 @@
 </div>
 <div class="stats" style="margin:0 0 6px"><div class="vidro"><b id="penv">–</b><span class="mu">envios</span></div><div class="vidro"><b id="papr">–</b><span class="mu">aprovações</span></div><div class="vidro"><b id="ppts">–</b><span class="mu">pontos aprovados</span></div></div>
 <p class="mu" id="semdata"></p>
+</div>
+<div class="col">
 <h2>Pontos conquistados por mês</h2>
 <div class="seg vidro" id="base" role="group" aria-label="Contar o mês pela data de"></div>
 <div class="grafico vidro"><div class="leitura" id="l1"></div><div id="g1"></div></div>
@@ -114,6 +125,7 @@
 <button id="limparp" style="color:var(--ouro)">Limpar filtros</button>
 <div class="topo" style="margin:14px 4px 8px;letter-spacing:0;text-transform:none"><span class="mu" id="conta"></span><button id="copiar">Copiar planilha</button></div>
 <div class="lista vidro" id="lista"></div>
+</div>
 </div>
 
 <div data-tela="guia" hidden>
@@ -134,7 +146,7 @@
 </div>
 </div>
 <h2>Cópia de segurança</h2>
-<p class="mu">Os dados ficam no Supabase. Importar acrescenta os registros do arquivo e atualiza os repetidos.</p>
+<p class="mu">Os dados ficam no banco compartilhado. Importar acrescenta os registros do arquivo e atualiza os repetidos.</p>
 <div class="botoes"><button type="button" id="exportar">Baixar cópia</button><button type="button" id="importar">Importar cópia</button></div>
 <input type="file" id="arquivo" accept=".json,application/json" hidden>
 <p class="mu" id="backupmsg" role="status"></p>
@@ -173,8 +185,6 @@
 </form>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="js/config.js"></script>
 <script src="js/dados.js"></script>
 <script src="js/app.js"></script>
 </body>

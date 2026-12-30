@@ -1,38 +1,32 @@
-// Banco no Supabase, sem login
+// Banco no Neon, acessado pela função /api/registros
 const BANCO=(()=>{
-const pronto=!SUPABASE_URL.startsWith("COLE")&&!!window.supabase;
-const sb=pronto?window.supabase.createClient(SUPABASE_URL,SUPABASE_CHAVE):null;
-let mem=null,vez=0,canal=null;const ouvintes=[];
-const avisar=()=>{if(mem)ouvintes.forEach(o=>o.ok())};
-async function carregar(){const n=++vez,novo={lancamentos:{},planos:{},oficial:{}};
- for(let i=0;;i+=1000){const{data,error}=await sb.from("registros").select("colecao,id,dados").order("colecao").order("id").range(i,i+999);
-  if(n!==vez)return;if(error)return ouvintes.forEach(o=>o.erro&&o.erro(error));
-  data.forEach(r=>novo[r.colecao][r.id]=r.dados);if(data.length<1000)break}
- mem=novo;avisar()}
-const checar=({data,error})=>{if(error||!data.length)throw error||new Error("sem permissão")};
-const salvar=async linhas=>{checar(await sb.from("registros").upsert(linhas).select("id"));await carregar()};
-const linha=(colecao,id,dados)=>({colecao,id,dados,atualizado:new Date().toISOString()});
+let mem=null,marca="",vez=0;const ouvintes=[];
+async function api(metodo,corpo,busca=""){const r=await fetch("/api/registros"+busca,{method:metodo,cache:"no-store",headers:corpo?{"Content-Type":"application/json"}:{},body:corpo&&JSON.stringify(corpo)});
+ if(!r.ok)throw new Error("erro "+r.status);return r.json()}
+async function carregar(){const n=++vez;try{const linhas=await api("GET");if(n!==vez)return;
+  const texto=JSON.stringify(linhas);if(texto===marca)return;marca=texto;
+  mem={lancamentos:{},planos:{},oficial:{}};linhas.forEach(r=>mem[r.colecao][r.id]=r.dados);ouvintes.forEach(o=>o.ok())}
+ catch(e){if(!mem)ouvintes.forEach(o=>o.erro&&o.erro(e))}}
+const salvar=async linhas=>{await api("POST",{linhas});await carregar()};
 const ouvir=(ok,erro)=>{ouvintes.push({ok,erro});if(mem)ok()};
-return{sb,carregar,
-ligar(){carregar();canal=sb.channel("registros").on("postgres_changes",{event:"*",schema:"public",table:"registros"},carregar).subscribe()},
+return{carregar,
+ligar(){carregar();setInterval(()=>document.hidden||carregar(),20000);window.addEventListener("focus",carregar);window.addEventListener("online",carregar)},
 collection:c=>({
- doc:id=>({set:d=>salvar([linha(c,id,d)]),delete:async()=>{checar(await sb.from("registros").delete().match({colecao:c,id}).select("id"));await carregar()}}),
- add:async d=>{const id=crypto.randomUUID();await salvar([linha(c,id,d)]);return{id}},
+ doc:id=>({set:d=>salvar([{colecao:c,id,dados:d}]),delete:async()=>{await api("DELETE",null,"?colecao="+c+"&id="+encodeURIComponent(id));await carregar()}}),
+ add:async d=>{const id=crypto.randomUUID();await salvar([{colecao:c,id,dados:d}]);return{id}},
  onSnapshot:(f,e)=>ouvir(()=>f({docs:Object.entries(mem[c]).map(([id,d])=>({id,data:()=>d}))}),e)}),
 doc:p=>{const[c,id]=p.split("/");return{onSnapshot:(f,e)=>ouvir(()=>f({exists:!!mem[c][id],data:()=>mem[c][id]}),e)}},
 tudo:()=>{if(!mem)throw new Error("não carregado");const{oficial,...resto}=mem;return oficial.atual?{...resto,"oficial/atual":oficial.atual}:resto},
-async importar(d){const l=[];for(const c of["lancamentos","planos"])for(const[id,v]of Object.entries(d[c]||{}))l.push(linha(c,id,v));
- if(d["oficial/atual"])l.push(linha("oficial","atual",d["oficial/atual"]));if(!l.length)throw new Error("formato");await salvar(l)}};
+async importar(d){const l=[];for(const c of["lancamentos","planos"])for(const[id,v]of Object.entries(d[c]||{}))l.push({colecao:c,id,dados:v});
+ if(d["oficial/atual"])l.push({colecao:"oficial",id:"atual",dados:d["oficial/atual"]});if(!l.length)throw new Error("formato");await salvar(l)}};
 })();
 
 document.addEventListener("DOMContentLoaded",async()=>{
 const $=i=>document.getElementById(i),msg=t=>$("backupmsg").textContent=t;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-if(!BANCO.sb){$("aviso").textContent=window.supabase?"Falta configurar o arquivo js/config.js.":"Sem conexão. Recarregue quando tiver internet.";return}
 BANCO.ligar();
 $("exportar").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(BANCO.tudo(),null,1)],{type:"application/json"}));a.download="observatorio-cre-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(x){msg("Os dados ainda não carregaram.")}};
 $("importar").onclick=()=>$("arquivo").click();
 $("arquivo").onchange=async e=>{const f=e.target.files[0];if(!f)return;msg("Importando…");
  try{await BANCO.importar(JSON.parse(await f.text()));msg("Cópia importada.")}catch(x){msg("Não foi possível importar.")}e.target.value=""};
-window.addEventListener("online",()=>BANCO.carregar());
 });
